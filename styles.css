@@ -48,21 +48,21 @@
   --input-focus: rgba(0, 0, 0, 0.24);
   --availability: #7ecc00;
   --grain-opacity: 0.042;
-  --nav-blur-bg: rgba(251, 253, 255, 0.56);
+  --nav-blur-bg: rgba(251, 253, 255, 0.24);
 
-  --glass-bg: rgba(255, 255, 255, 0.38);
-  --glass-bg-hover: rgba(255, 255, 255, 0.48);
-  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-bg-hover: rgba(255, 255, 255, 0.26);
+  --glass-border: rgba(255, 255, 255, 0.62);
   --glass-shadow:
-    inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
-    inset 0 -1px 2px rgba(125, 211, 252, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 2px rgba(125, 211, 252, 0.24),
     0 12px 32px rgba(14, 116, 144, 0.08);
   --glass-sheen: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.48) 0%,
-    rgba(255, 255, 255, 0.08) 38%,
-    transparent 62%,
-    rgba(186, 230, 253, 0.18) 100%
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.05) 32%,
+    transparent 48%,
+    rgba(186, 230, 253, 0.10) 100%
   );
   --orb-1: radial-gradient(circle, rgba(125, 211, 252, 0.38) 0%, rgba(186, 230, 253, 0.16) 46%, transparent 72%);
   --orb-2: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(186, 230, 253, 0.12) 48%, transparent 72%);
@@ -86,21 +86,21 @@ html[data-theme="dark"] {
   --input-focus: rgba(255, 255, 255, 0.24);
   --availability: #ccf500;
   --grain-opacity: 0.052;
-  --nav-blur-bg: rgba(8, 11, 16, 0.58);
+  --nav-blur-bg: rgba(8, 11, 16, 0.28);
 
-  --glass-bg: rgba(20, 26, 36, 0.46);
-  --glass-bg-hover: rgba(26, 34, 48, 0.56);
-  --glass-border: rgba(186, 230, 253, 0.18);
+  --glass-bg: rgba(15, 23, 42, 0.26);
+  --glass-bg-hover: rgba(15, 23, 42, 0.36);
+  --glass-border: rgba(186, 230, 253, 0.20);
   --glass-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.16),
     inset 0 -1px 2px rgba(56, 189, 248, 0.12),
     0 14px 36px rgba(0, 0, 0, 0.42);
   --glass-sheen: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 38%,
-    transparent 62%,
-    rgba(56, 189, 248, 0.10) 100%
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(255, 255, 255, 0.02) 32%,
+    transparent 48%,
+    rgba(56, 189, 248, 0.08) 100%
   );
   --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(14, 165, 233, 0.06) 46%, transparent 72%);
   --orb-2: radial-gradient(circle, rgba(125, 211, 252, 0.11) 0%, rgba(56, 189, 248, 0.04) 48%, transparent 72%);
@@ -250,8 +250,8 @@ button, input, textarea {
   z-index: 3;
   pointer-events: none;
   opacity: 0;
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   background: linear-gradient(to bottom, var(--nav-blur-bg), transparent);
   -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
@@ -443,8 +443,8 @@ body.has-nav-blur .nav-blur {
   border-radius: 32px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   box-shadow: var(--glass-shadow);
   overflow: hidden;
   transition:
@@ -603,8 +603,8 @@ body.has-nav-blur .nav-blur {
   border-radius: 32px;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   box-shadow: var(--glass-shadow);
   overflow: hidden;
   cursor: default;
@@ -1378,8 +1378,8 @@ html[data-theme="dark"] .option-item input[type="checkbox"]:checked {
   border-radius: 12px;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
   box-shadow: var(--glass-shadow);
   color: var(--fg);
   font-size: 16px;
