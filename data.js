@@ -5,82 +5,50 @@ window.VEXOO_DATA = {
     name: "Fazzar Zidane",
     role: "Creative Media",
     resumeUrl: "https://drive.google.com/file/d/167um-hT0g-Xc2ClPDNb0z40feV9LT7e2/view?usp=drive_link",
-    email: "hello@soren.com",
-    phone: "(+20) 115 123-4567",
+    email: "fazzar.zidane05@gmail.com",
+    phone: "+62 858-6630-6517",
     socials: [
-      { label: "X (Twitter)", handle: "@soren.weil", href: "https://x.com/" },
-      { label: "Instagram", handle: "@its-soren", href: "https://instagram.com/" },
-      { label: "LinkedIn", handle: "@weil.soren", href: "https://linkedin.com/" }
+      { label: "Instagram", handle: "@jidanefm", href: "https://www.instagram.com/jidanefm/" },
+      { label: "LinkedIn", handle: "@fazzarmaulanazidane", href: "https://www.linkedin.com/in/fazzarmaulanazidane/" }
     ],
     availability: "One spot available for May, 2026",
-    ticker: "Digital Design – Art Direction – Framer Development –"
+    ticker: "Graphic Design – Photography – Photo Editing – Video Editing – Creative Media –"
   },
 
   images: {
     homePortrait: "",
-    aboutPortrait: ""
+    aboutPortrait: "./assets/about-portrait.jpg"
   },
 
   aboutBio:
-    "I'm Fazzar Zidane – a designer who believes the best work lives at the intersection of clarity and craft. I specialize in product experiences that feel considered from every angle, the layout, the type, the small details most people scroll past without noticing. Consistency matters to me, not as a rule, but because it's what makes a product feel trustworthy. Alongside my design practice, I'm building things of my own – driven by curiosity, a love for creative problem-solving, and a quiet need to make something that didn't exist before.",
+    "I'm Fazzar Zidane – a creative media practitioner who believes the best visual work lives at the intersection of clarity and craft. I work across graphic design, photography, photo editing, video editing, and social media, paying attention to the details most people scroll past – layout, framing, color, type, and visual rhythm. Consistency matters to me, not as a rule, but because it's what makes a brand or institution feel trustworthy. Alongside my institutional and freelance work, I build visual stories of my own – driven by curiosity, problem-solving, and a need to communicate clearly.",
 
-  testimonials: [
-    {
-      quote:
-        "Soren has this rare ability to hold the big picture and the smallest detail at the same time. He pushes every project to a level you didn't know was possible – and makes the process feel effortless.",
-      name: "Marcus Holm",
-      company: "Fenwick Studio"
-    },
-    {
-      quote:
-        "Working with Soren changed how I think about creative direction. He doesn't just design – he asks the right questions until the work means something. That clarity is hard to find.",
-      name: "Layla Thornton",
-      company: "Dayloom"
-    },
-    {
-      quote:
-        "Soren is one of those creatives who makes everyone around him better. His taste is impeccable, his feedback is generous, and his commitment to the work never wavers no matter the scale of the project.",
-      name: "Jin Park",
-      company: "Haulk"
-    },
-    {
-      quote:
-        "I've worked with a lot of creative directors, but Soren stands apart. He brings both strong vision and genuine openness to collaboration – a combination that's almost impossible to come by.",
-      name: "Nadia Osei",
-      company: "Morsel"
-    },
-    {
-      quote:
-        "Soren brings a kind of quiet confidence to every brief — he listens first, then shapes the direction in a way that feels inevitable. You walk away wondering why you didn't see it sooner.",
-      name: "Reem Saleh",
-      company: "Vaulted"
-    }
-  ],
+  testimonials: [],
 
   experience: [
     {
-      year: "2026 – Present",
-      role: "Design Director",
-      company: "Incase",
-      desc: "Led the creative vision and design strategy across digital and physical touchpoints, overseeing a team of multidisciplinary designers. Spearheaded the launch of multiple product lines and brand campaigns, resulting in a 30% increase in customer engagement. Championed user-centered design processes, aligning product innovation with business goals and lifestyle trends."
+      year: "Sep 2026 – Present",
+      role: "Public Relations, Photographer & Graphic Designer",
+      company: "Pusdiklat Tenaga Teknis Kemenag RI",
+      desc: "Support institutional communications and creative media production across Ciputat and South Jakarta (on-site). Handle event photography and post-processing in Adobe Lightroom, design social media graphics and campaign assets, edit video content, and support live stream operations to keep public information clear and visually consistent."
     },
     {
-      year: "2023 – 2025",
-      role: "Design Lead",
-      company: "Grey",
-      desc: "Directed creative execution for global campaigns, collaborating with cross-functional teams to deliver compelling digital experiences for top-tier clients. Guided a team of designers through fast-paced projects, elevating the agency’s digital presence and winning multiple industry awards. Focused on storytelling, usability, and brand consistency across channels."
+      year: "Dec 2024 – Present",
+      role: "Photographer & Visual Freelancer",
+      company: "Self-Employed · Freelance",
+      desc: "Operate as an independent creative freelancer based in Bogor, specializing in visual storytelling, photography, photo and video editing (CapCut), and social media assets. Collaborate directly with clients on event coverage, portraits, and brand-ready digital content."
     },
     {
-      year: "2020 – 2022",
-      role: "Senior Designer",
-      company: "Shopify",
-      desc: "Played a key role in crafting scalable design systems and improving the user experience for merchants across the platform. Partnered with product managers and engineers to launch features that enhanced onboarding and retention. Advocated for accessibility and design inclusivity, influencing platform-wide standards."
+      year: "Dec 2026",
+      role: "Relations Committee — STIMWELL",
+      company: "SCOPE Pertamina",
+      desc: "Served on the Relations Committee for STIMWELL with SCOPE Pertamina in Jakarta (hybrid), handling event photography, photo editing, and video editing to document and support external communications."
     },
     {
-      year: "2018 – 2020",
-      role: "UX/UI Designer",
-      company: "Shrink",
-      desc: "Designed and optimized the core product experience for a mental health startup, contributing to a 40% increase in user retention. Conducted user research and usability testing to inform product decisions, translating insights into thoughtful interfaces. Collaborated closely with the founding team to define the brand’s visual and interaction language."
+      year: "Nov 2024 – Nov 2025",
+      role: "Public Relations & Visual Content",
+      company: "UKM Basket UT · Universitas Terbuka",
+      desc: "Developed and executed visual content for organizational social media platforms, combining graphic design in Affinity, sports photography, and video editing in CapCut to highlight team activities and campus events."
     }
   ],
 

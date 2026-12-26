@@ -162,17 +162,9 @@
   };
 
   const renderAbout = () => {
-    app.innerHTML = `
-      <div class="subpage about-page">
-        <section class="about-hero">
-          <div class="about-intro">
-            <h1 class="sub-h1">About</h1>
-            <p class="about-bio" data-reveal-words>${wordSpans(D.aboutBio)}</p>
-          </div>
-          ${imgSlot(D.images.aboutPortrait, "Portrait of man looking to the right", "About Portrait", "4:5 • 626×785", "about-portrait")}
-        </section>
-
-        <section class="testimonials" aria-label="Testimonials">
+    const testimonialsHtml =
+      Array.isArray(D.testimonials) && D.testimonials.length
+        ? `<section class="testimonials" aria-label="Testimonials">
           ${D.testimonials
             .map(
               (t) => `
@@ -183,7 +175,20 @@
             </article>`
             )
             .join("")}
+        </section>`
+        : "";
+
+    app.innerHTML = `
+      <div class="subpage about-page">
+        <section class="about-hero">
+          <div class="about-intro">
+            <h1 class="sub-h1">About</h1>
+            <p class="about-bio" data-reveal-words>${wordSpans(D.aboutBio)}</p>
+          </div>
+          ${imgSlot(D.images.aboutPortrait, "Portrait of Fazzar Zidane", "About Portrait", "4:5 • 626×785", "about-portrait")}
         </section>
+
+        ${testimonialsHtml}
 
         <section class="experience" aria-label="Experience">
           ${D.experience
