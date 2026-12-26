@@ -53,38 +53,13 @@ window.VEXOO_DATA = {
   ],
 
   stack: [
-    {
-      name: "Claude",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><g stroke="#D97757" stroke-width="2.4" stroke-linecap="round"><path d="M18 4v28"/><path d="M4 18h28"/><path d="M8.1 8.1l19.8 19.8"/><path d="M27.9 8.1L8.1 27.9"/><path d="M12.5 5.2l11 25.6"/><path d="M30.8 12.5L5.2 23.5"/></g></svg>`
-    },
-    {
-      name: "Framer",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M9 5h18v9H18L9 5Z" fill="#77CCFF"/><path d="M9 14h9l9 9H9v-9Z" fill="#0099FF"/><path d="M9 23h9v9l-9-9Z" fill="#0055FF"/></svg>`
-    },
-    {
-      name: "Figma",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M18 18a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0Z" fill="#1ABCFE"/><path d="M9 27a4.5 4.5 0 0 1 4.5-4.5H18V27a4.5 4.5 0 0 1-9 0Z" fill="#0ACF83"/><path d="M18 4.5v9h4.5a4.5 4.5 0 1 0 0-9H18Z" fill="#FF7262"/><path d="M9 9a4.5 4.5 0 0 0 4.5 4.5H18v-9h-4.5A4.5 4.5 0 0 0 9 9Z" fill="#F24E1E"/><path d="M9 18a4.5 4.5 0 0 0 4.5 4.5H18v-9h-4.5A4.5 4.5 0 0 0 9 18Z" fill="#A259FF"/></svg>`
-    },
-    {
-      name: "Lovable",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><defs><linearGradient id="lovG" x1="6" y1="6" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#FF5C8A"/><stop offset="0.55" stop-color="#FF8C42"/><stop offset="1" stop-color="#4B7BFF"/></linearGradient></defs><path d="M8 7a6 6 0 0 1 6-1l1 1c3.5 3.5 8 1.5 11.5 5a7.5 7.5 0 0 1-10.6 10.6C12 18.8 6 13 8 7Z" fill="url(#lovG)" transform="rotate(-12 18 18)"/></svg>`
-    },
-    {
-      name: "Notion",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M8.5 8.5 24 6l4 2.5v19L11 30 7 27V10.5l1.5-2Z" fill="#fff" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 14.5h3.2l6 8.5V14h2.8v13h-3.1l-6.1-8.8V27H13V14.5Z" fill="#111"/></svg>`
-    },
-    {
-      name: "Arc",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><path d="M7 25c2.2-6 5.2-15 11-15s8.8 9 11 15" stroke="#FF5E7E" stroke-width="4.2" stroke-linecap="round"/><path d="M11 25c2.5-3.5 5.2-6.5 7-6.5s4.5 3 7 6.5" stroke="#4D6CFA" stroke-width="3.6" stroke-linecap="round"/></svg>`
-    },
-    {
-      name: "Linear",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#5E6AD2"/><path d="M8.4 20.8 15.2 27.6A12 12 0 0 1 8.4 20.8ZM9.6 15.4 20.6 26.4l2.1-1.3L10.9 13.3l-1.3 2.1ZM13.5 10.6 25.4 22.5l1.6-2.4L15.9 9l-2.4 1.6Z" fill="#000" fill-opacity="0.45"/></svg>`
-    },
-    {
-      name: "Screen Studio",
-      svg: `<svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="11" stroke="#8B5CF6" stroke-width="4.5"/><circle cx="18" cy="18" r="4" fill="#6366F1" fill-opacity="0.25"/></svg>`
-    }
+    { name: "Adobe Lightroom Classic", src: "./assets/logos/adobe-lightroom-classic.png" },
+    { name: "Adobe Photoshop", src: "./assets/logos/adobe-photoshop.png" },
+    { name: "Affinity", src: "./assets/logos/affinity.png" },
+    { name: "Canva", src: "./assets/logos/canva.png" },
+    { name: "CapCut", src: "./assets/logos/capcut.png" },
+    { name: "OBS Studio", src: "./assets/logos/obs-studio.png" },
+    { name: "YouTube Studio", src: "./assets/logos/youtube-studio.png" }
   ],
 
   projects: [

@@ -94,7 +94,10 @@
   // Views
   const renderHome = () => {
     const stackItems = [...D.stack, ...D.stack, ...D.stack, ...D.stack]
-      .map((s) => `<li class="stack-chip" title="${esc(s.name)}">${s.svg}</li>`)
+      .map(
+        (s) =>
+          `<li class="stack-chip" title="${esc(s.name)}"><img src="${esc(s.src)}" alt="${esc(s.name)}" loading="lazy" /></li>`
+      )
       .join("");
 
     app.innerHTML = `
