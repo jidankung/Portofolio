@@ -225,7 +225,7 @@
     const [p1, p2, p3, p4, p5] = D.projects;
     app.innerHTML = `
       <div class="subpage portfolio-page">
-        <h2 class="sub-h2 portfolio-heading">Dive into a few projects that represent my most fulfilling design experiences</h2>
+        <h2 class="sub-h2 portfolio-heading">Explore selected works across graphic design, visual media, and live production.</h2>
         <div class="project-grid">
           <div class="project-row-2">
             ${projectCard(p1, "648×520")}

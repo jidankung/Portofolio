@@ -89,10 +89,10 @@ window.VEXOO_DATA = {
 
   projects: [
     {
-      slug: "travel-easy",
-      title: "Travel Easy",
-      category: "App Design",
-      cover: "",
+      slug: "brand-merchandise",
+      title: "Brand Merchandise",
+      category: "Product & Print",
+      cover: "./assets/covers/brand-merchandise.png",
       intro:
         "Traditional travel websites focused on mainstream attractions, ignoring niche communities and hidden gems. Travel Easy recognized the demand for storytelling-driven content that highlighted diverse voices, local traditions, and off-the-beaten-path recommendations, catering to curious travelers who wanted deeper connections with their destinations.",
       client: "Wardou",
@@ -107,10 +107,10 @@ window.VEXOO_DATA = {
       gallery: ["", "", "", "", "", "", ""]
     },
     {
-      slug: "gamma",
-      title: "Gamma",
-      category: "UX/UI Design",
-      cover: "",
+      slug: "photography",
+      title: "Photography",
+      category: "Events & Portraits",
+      cover: "./assets/covers/photography.jpg",
       intro:
         "Gamma is an AI-powered platform that helps users create professional presentations, documents, and web pages effortlessly. As the product designer leading the website redesign, my goal was to enhance usability, improve conversion rates, and better communicate Gamma’s unique value proposition.",
       client: "David B.",
@@ -125,10 +125,10 @@ window.VEXOO_DATA = {
       gallery: ["", "", "", "", "", "", ""]
     },
     {
-      slug: "stream-ai",
-      title: "Stream AI",
-      category: "Product Design",
-      cover: "",
+      slug: "graphic-design",
+      title: "Graphic Design",
+      category: "Social & Campaigns",
+      cover: "./assets/covers/graphic-design.png",
       intro:
         "Before Stream AI, post-production workflows were fragmented, with no centralized platform for real-time collaboration. Editors, directors, and clients struggled to sync feedback, leading to costly revisions and project bottlenecks, especially in high-stakes industries like film and advertising.",
       client: "Robert L.",
@@ -143,10 +143,10 @@ window.VEXOO_DATA = {
       gallery: ["", "", "", "", "", "", ""]
     },
     {
-      slug: "foome",
-      title: "Foome",
-      category: "Web Design",
-      cover: "",
+      slug: "videography",
+      title: "Videography",
+      category: "Editing & Coverage",
+      cover: "./assets/covers/videography.jpg",
       intro:
         "Recipe platforms were often static, requiring users to juggle multiple tabs or scroll endlessly. Foome recognized the need for a hands-free, guided cooking experience that adapted to different skill levels and kitchen setups.",
       client: "Carles P.",
@@ -161,10 +161,10 @@ window.VEXOO_DATA = {
       gallery: ["", "", "", "", "", "", ""]
     },
     {
-      slug: "edbost",
-      title: "Edbost",
-      category: "Visual Design",
-      cover: "",
+      slug: "live-streaming",
+      title: "Live Streaming",
+      category: "Broadcast & OBS",
+      cover: "./assets/covers/live-streaming.png",
       intro:
         "High-end VFX and editing tools required steep learning curves and costly subscriptions, putting them out of reach for small studios and solo creators. Edbost identified the need for democratized AI-powered creative tools that simplified advanced workflows.",
       client: "Alex T.",
