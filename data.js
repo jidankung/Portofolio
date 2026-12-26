@@ -1,9 +1,9 @@
 // Fill in image URLs or relative paths (e.g. "./images/portrait.webp") to replace placeholder slots.
 window.VEXOO_DATA = {
   site: {
-    title: "Vexoo – A Sharp Framer Template for Creative Professionals",
-    name: "Soren Weil",
-    role: "AI Design Engineer",
+    title: "Fazzar Maulana Zidane — Creative Media",
+    name: "Fazzar Zidane",
+    role: "Creative Media",
     resumeUrl: "https://drive.google.com/file/d/167um-hT0g-Xc2ClPDNb0z40feV9LT7e2/view?usp=drive_link",
     email: "hello@soren.com",
     phone: "(+20) 115 123-4567",
@@ -22,7 +22,7 @@ window.VEXOO_DATA = {
   },
 
   aboutBio:
-    "I'm Soren Weil – a designer who believes the best work lives at the intersection of clarity and craft. I specialize in product experiences that feel considered from every angle, the layout, the type, the small details most people scroll past without noticing. Consistency matters to me, not as a rule, but because it's what makes a product feel trustworthy. Alongside my design practice, I'm building things of my own – driven by curiosity, a love for creative problem-solving, and a quiet need to make something that didn't exist before.",
+    "I'm Fazzar Zidane – a designer who believes the best work lives at the intersection of clarity and craft. I specialize in product experiences that feel considered from every angle, the layout, the type, the small details most people scroll past without noticing. Consistency matters to me, not as a rule, but because it's what makes a product feel trustworthy. Alongside my design practice, I'm building things of my own – driven by curiosity, a love for creative problem-solving, and a quiet need to make something that didn't exist before.",
 
   testimonials: [
     {
