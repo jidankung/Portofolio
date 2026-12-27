@@ -107,7 +107,10 @@
             <h1 class="home-h1" id="home-h1">${esc(D.site.name)}</h1>
           </div>
           <div class="bento-grid">
-            <a class="glass-card bento-tile bento-about has-roll" href="#/about" data-title="About">
+            <a class="glass-card bento-tile bento-about has-roll" href="#/about" data-title="About" id="bento-about">
+              ${D.images.aboutCover ? `<img class="bento-about-img" src="${esc(D.images.aboutCover)}" alt="" aria-hidden="true" loading="lazy" />` : ""}
+              <span class="bento-about-veil" aria-hidden="true"></span>
+              <span class="bento-about-scrim" aria-hidden="true"></span>
               <span class="bento-label">${roll("About")}</span>
               ${arrowIcon("bento-arrow")}
             </a>
@@ -162,7 +165,31 @@
       el.addEventListener("mouseleave", () => setTitle(D.site.name, false));
       el.addEventListener("blur", () => setTitle(D.site.name, false));
     });
+
+    const aboutCard = document.getElementById("bento-about");
+    if (aboutCard) {
+      aboutCard.addEventListener("click", (e) => {
+        if (e.target.closest(".bento-label, .bento-arrow")) return;
+        if (!aboutCard.classList.contains("is-revealed")) {
+          e.preventDefault();
+          aboutCard.classList.add("is-revealed");
+        }
+      });
+
+      aboutCard.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && aboutCard.classList.contains("is-revealed")) {
+          aboutCard.classList.remove("is-revealed");
+        }
+      });
+    }
   };
+
+  document.addEventListener("click", (e) => {
+    const aboutCard = document.getElementById("bento-about");
+    if (aboutCard && !aboutCard.contains(e.target)) {
+      aboutCard.classList.remove("is-revealed");
+    }
+  });
 
   const renderAbout = () => {
     const testimonialsHtml =

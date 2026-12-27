@@ -17,6 +17,7 @@ window.VEXOO_DATA = {
 
   images: {
     homePortrait: "",
+    aboutCover: "./assets/covers/about-cover.jpg",
     aboutPortrait: "./assets/about-portrait.jpg"
   },
 
