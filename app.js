@@ -287,48 +287,81 @@
     const p = D.projects[idx >= 0 ? idx : 0];
     const prev = idx > 0 ? D.projects[idx - 1] : null;
     const next = idx >= 0 && idx < D.projects.length - 1 ? D.projects[idx + 1] : null;
-    const g = p.gallery;
+    const g = Array.isArray(p.gallery) ? p.gallery : [];
+    const subcats = Array.isArray(p.subcategories) ? p.subcategories : [];
+    const subtitle = p.detailSubtitle || p.category;
+
+    const subcatsHtml = subcats.length
+      ? `<section class="subcat-section" aria-label="${esc(p.title)} categories">
+          <div class="subcat-grid">
+            ${subcats
+              .map(
+                (s) => `
+              <a class="glass-card subcat-card has-roll" href="#/portfolio/${esc(p.slug)}/${esc(s.slug)}">
+                ${
+                  s.cover
+                    ? `<img class="subcat-media" src="${esc(s.cover)}" alt="${esc(s.title)} photography cover" loading="lazy" />`
+                    : `<span class="img-slot-meta subcat-placeholder"><span>${esc(s.title)}</span><small>5:4</small></span>`
+                }
+                <span class="subcat-scrim" aria-hidden="true"></span>
+                <div class="subcat-meta">
+                  <span class="subcat-title">${roll(s.title)}</span>
+                  ${arrowIcon("bento-arrow")}
+                </div>
+              </a>`
+              )
+              .join("")}
+          </div>
+        </section>`
+      : "";
+
+    const introHtml = p.intro
+      ? `<section class="detail-intro">
+          <p class="detail-intro-copy">${esc(p.intro)}</p>
+          <div class="detail-facts">
+            <div class="detail-fact"><span class="detail-fact-label">Client:</span><span>${esc(p.client || "")}</span></div>
+            <div class="detail-fact"><span class="detail-fact-label">Role:</span><span>${esc(p.role || "")}</span></div>
+            <div class="detail-fact"><span class="detail-fact-label">Year:</span><span>${esc(p.year || "")}</span></div>
+          </div>
+        </section>`
+      : "";
+
+    const narrativeHtml =
+      p.challenge || p.objective || p.results
+        ? `<section class="detail-narrative">
+          ${p.challenge ? `<div class="narrative-block"><h3>Challenge</h3><p>${esc(p.challenge)}</p></div>` : ""}
+          ${p.objective ? `<div class="narrative-block"><h3>Objective</h3><p>${esc(p.objective)}</p></div>` : ""}
+          ${p.results ? `<div class="narrative-block"><h3>Results</h3><p>${esc(p.results)}</p></div>` : ""}
+        </section>`
+        : "";
 
     app.innerHTML = `
       <div class="subpage detail-page">
         <section class="detail-hero">
           <div class="detail-title-wrap">
             <h2 class="sub-h2">${esc(p.title)}</h2>
-            <p class="detail-category">${esc(p.category)}</p>
+            <p class="detail-category">${esc(subtitle)}</p>
           </div>
-          ${detailImage(g[0], p.title, 1)}
+          ${g.length > 0 ? detailImage(g[0], p.title, 1) : ""}
         </section>
 
-        <section class="detail-intro">
-          <p class="detail-intro-copy">${esc(p.intro)}</p>
-          <div class="detail-facts">
-            <div class="detail-fact"><span class="detail-fact-label">Client:</span><span>${esc(p.client)}</span></div>
-            <div class="detail-fact"><span class="detail-fact-label">Role:</span><span>${esc(p.role)}</span></div>
-            <div class="detail-fact"><span class="detail-fact-label">Year:</span><span>${esc(p.year)}</span></div>
-          </div>
-        </section>
-
-        <section class="detail-images">
-          ${detailImage(g[1], p.title, 2)}
-          ${detailImage(g[2], p.title, 3)}
-        </section>
-
-        ${tickerMarkup()}
-
-        <section class="detail-narrative">
-          <div class="narrative-block"><h3>Challenge</h3><p>${esc(p.challenge)}</p></div>
-          <div class="narrative-block"><h3>Objective</h3><p>${esc(p.objective)}</p></div>
-          <div class="narrative-block"><h3>Results</h3><p>${esc(p.results)}</p></div>
-        </section>
-
-        <section class="detail-images">
+        ${subcatsHtml}
+        ${introHtml}
+        ${g.length >= 3 ? `<section class="detail-images">${detailImage(g[1], p.title, 2)}${detailImage(g[2], p.title, 3)}</section>` : ""}
+        ${!subcats.length ? tickerMarkup() : ""}
+        ${narrativeHtml}
+        ${
+          g.length >= 7
+            ? `<section class="detail-images">
           ${detailImage(g[3], p.title, 4)}
           ${detailImage(g[4], p.title, 5)}
           <div class="detail-row-2">
             ${detailImage(g[5], p.title, 6, true)}
             ${detailImage(g[6], p.title, 7, true)}
           </div>
-        </section>
+        </section>`
+            : ""
+        }
 
         <nav class="detail-nav" aria-label="Project pagination">
           ${prev ? `<a class="detail-nav-link" href="#/portfolio/${esc(prev.slug)}">Prev</a>` : ""}
@@ -337,6 +370,54 @@
       </div>
     `;
     return p;
+  };
+
+  const renderSubcategory = (parentSlug, subSlug) => {
+    const parent = D.projects.find((p) => p.slug === parentSlug);
+    const subcats = parent && Array.isArray(parent.subcategories) ? parent.subcategories : [];
+    const idx = subcats.findIndex((s) => s.slug === subSlug);
+    if (!parent || idx < 0) return null;
+
+    const sub = subcats[idx];
+    const prev = idx > 0 ? subcats[idx - 1] : null;
+    const next = idx < subcats.length - 1 ? subcats[idx + 1] : null;
+    const photos = Array.isArray(sub.photos) ? sub.photos : [];
+
+    const bodyHtml = photos.length
+      ? `<section class="subcat-gallery" aria-label="${esc(sub.title)} gallery">
+          ${photos
+            .map((item, i) => {
+              const src = typeof item === "string" ? item : item.src;
+              const alt = typeof item === "string" ? `${sub.title} photo ${i + 1}` : item.alt || `${sub.title} photo ${i + 1}`;
+              return `<div class="glass-card subcat-photo-card"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" /></div>`;
+            })
+            .join("")}
+        </section>`
+      : `<section class="subcat-empty-wrap">
+          <div class="glass-card subcat-empty">
+            <p>Gallery coming soon.</p>
+          </div>
+        </section>`;
+
+    app.innerHTML = `
+      <div class="subpage detail-page">
+        <section class="detail-hero">
+          <div class="detail-title-wrap">
+            <h2 class="sub-h2">${esc(sub.title)}</h2>
+            <p class="detail-category">${esc(parent.title)}</p>
+          </div>
+        </section>
+
+        ${bodyHtml}
+
+        <nav class="detail-nav" aria-label="${esc(parent.title)} category pagination">
+          ${prev ? `<a class="detail-nav-link" href="#/portfolio/${esc(parent.slug)}/${esc(prev.slug)}">Prev</a>` : ""}
+          ${next ? `<a class="detail-nav-link" href="#/portfolio/${esc(parent.slug)}/${esc(next.slug)}">Next</a>` : ""}
+        </nav>
+      </div>
+    `;
+
+    return { parent, sub };
   };
 
   const renderContact = () => {
@@ -488,6 +569,7 @@
 
     const isHome = path === "/";
     currentIsHome = isHome;
+    const subMatch = path.match(/^\/portfolio\/([^/]+)\/([^/]+)$/);
     const detailMatch = path.match(/^\/portfolio\/([^/]+)$/);
 
     footer.hidden = isHome;
@@ -507,6 +589,15 @@
       navBrand.innerHTML = `${arrowIcon()}<span>Home</span>`;
       document.title = `Portfolio – ${D.site.name}`;
       renderPortfolio();
+    } else if (subMatch) {
+      const res = renderSubcategory(subMatch[1], subMatch[2]);
+      if (!res) {
+        location.hash = `#/portfolio/${subMatch[1]}`;
+        return;
+      }
+      navBrand.href = `#/portfolio/${res.parent.slug}`;
+      navBrand.innerHTML = `${arrowIcon()}<span>${esc(res.parent.title)}</span>`;
+      document.title = `${res.sub.title} – ${res.parent.title}`;
     } else if (detailMatch) {
       navBrand.href = "#/portfolio";
       navBrand.innerHTML = `${arrowIcon()}<span>Back</span>`;

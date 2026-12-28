@@ -86,19 +86,34 @@ window.VEXOO_DATA = {
       slug: "photography",
       title: "Photography",
       category: "Events & Portraits",
+      detailSubtitle: "Sports · Wedding · Birthday · Corporate",
       cover: "./assets/covers/photography.jpg",
-      intro:
-        "Gamma is an AI-powered platform that helps users create professional presentations, documents, and web pages effortlessly. As the product designer leading the website redesign, my goal was to enhance usability, improve conversion rates, and better communicate Gamma’s unique value proposition.",
-      client: "David B.",
-      role: "UX Designer",
-      year: "2022",
-      challenge:
-        "The project faced multiple hurdles that impacted user engagement and conversions. First, the website had a high bounce rate, with many visitors leaving without exploring key features or signing up. Second, the messaging failed to immediately convey Gamma’s AI-powered advantages, leaving users unsure of its benefits.",
-      objective:
-        "The primary objective was to create a website that clearly communicated Gamma’s value, improved user engagement, and increased conversions.",
-      results:
-        "The redesign delivered strong outcomes, validating the strategic improvements. Sign-up conversions increased by 30%, thanks to clearer value propositions and strategically placed CTAs. The bounce rate dropped by 25% as users engaged more with interactive demos and streamlined content.",
-      gallery: ["", "", "", "", "", "", ""]
+      subcategories: [
+        {
+          slug: "sports",
+          title: "Sports",
+          cover: "./assets/covers/photography-sports.jpg",
+          photos: []
+        },
+        {
+          slug: "wedding",
+          title: "Wedding",
+          cover: "./assets/covers/photography-wedding.jpg",
+          photos: []
+        },
+        {
+          slug: "birthday",
+          title: "Birthday",
+          cover: "./assets/covers/photography-birthday.jpg",
+          photos: []
+        },
+        {
+          slug: "corporate",
+          title: "Corporate",
+          cover: "./assets/covers/photography-corporate.jpg",
+          photos: []
+        }
+      ]
     },
     {
       slug: "graphic-design",
