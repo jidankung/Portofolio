@@ -91,6 +91,12 @@
   };
   renderFooter();
 
+  const bentoCover = (src, imgClass) => `
+    ${src ? `<img class="bento-cover-img ${imgClass}" src="${esc(src)}" alt="" aria-hidden="true" loading="lazy" />` : ""}
+    <span class="bento-cover-veil" aria-hidden="true"></span>
+    <span class="bento-cover-scrim" aria-hidden="true"></span>
+  `;
+
   // Views
   const renderHome = () => {
     const stackItems = [...D.stack, ...D.stack, ...D.stack, ...D.stack]
@@ -108,13 +114,12 @@
           </div>
           <div class="bento-grid">
             <a class="glass-card bento-tile bento-about has-roll" href="#/about" data-title="About" id="bento-about">
-              ${D.images.aboutCover ? `<img class="bento-about-img" src="${esc(D.images.aboutCover)}" alt="" aria-hidden="true" loading="lazy" />` : ""}
-              <span class="bento-about-veil" aria-hidden="true"></span>
-              <span class="bento-about-scrim" aria-hidden="true"></span>
+              ${bentoCover(D.images.aboutCover, "bento-about-img")}
               <span class="bento-label">${roll("About")}</span>
               ${arrowIcon("bento-arrow")}
             </a>
-            <a class="glass-card bento-tile bento-portfolio has-roll" href="#/portfolio" data-title="Portfolio">
+            <a class="glass-card bento-tile bento-portfolio has-roll" href="#/portfolio" data-title="Portfolio" id="bento-portfolio">
+              ${bentoCover(D.images.portfolioCover, "bento-portfolio-img")}
               <span class="bento-label">${roll("Portfolio")}</span>
               ${arrowIcon("bento-arrow")}
             </a>
@@ -166,29 +171,38 @@
       el.addEventListener("blur", () => setTitle(D.site.name, false));
     });
 
-    const aboutCard = document.getElementById("bento-about");
-    if (aboutCard) {
-      aboutCard.addEventListener("click", (e) => {
+    const revealCards = [
+      document.getElementById("bento-about"),
+      document.getElementById("bento-portfolio")
+    ].filter(Boolean);
+
+    revealCards.forEach((card) => {
+      card.addEventListener("click", (e) => {
         if (e.target.closest(".bento-label, .bento-arrow")) return;
-        if (!aboutCard.classList.contains("is-revealed")) {
+        if (!card.classList.contains("is-revealed")) {
           e.preventDefault();
-          aboutCard.classList.add("is-revealed");
+          revealCards.forEach((other) => {
+            if (other !== card) other.classList.remove("is-revealed");
+          });
+          card.classList.add("is-revealed");
         }
       });
 
-      aboutCard.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && aboutCard.classList.contains("is-revealed")) {
-          aboutCard.classList.remove("is-revealed");
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && card.classList.contains("is-revealed")) {
+          card.classList.remove("is-revealed");
         }
       });
-    }
+    });
   };
 
   document.addEventListener("click", (e) => {
-    const aboutCard = document.getElementById("bento-about");
-    if (aboutCard && !aboutCard.contains(e.target)) {
-      aboutCard.classList.remove("is-revealed");
-    }
+    ["bento-about", "bento-portfolio"].forEach((id) => {
+      const card = document.getElementById(id);
+      if (card && !card.contains(e.target)) {
+        card.classList.remove("is-revealed");
+      }
+    });
   });
 
   const renderAbout = () => {

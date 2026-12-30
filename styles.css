@@ -587,28 +587,38 @@ body.has-nav-blur .nav-blur {
   grid-row: 1 / 2;
 }
 
-.bento-about-img {
+.bento-cover-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
   filter: blur(6px);
   transform: scale(1.06);
   z-index: 0;
   pointer-events: none;
   transition:
     filter 0.65s var(--ease-snap),
-    transform 0.75s var(--ease-snap);
+    transform 0.75s var(--ease-snap),
+    opacity 0.65s var(--ease-snap);
 }
 
-.bento-about.is-revealed .bento-about-img {
+.bento-about-img {
+  object-position: center 20%;
+}
+
+.bento-portfolio-img {
+  object-position: center;
+  opacity: 0.82;
+}
+
+.is-revealed .bento-cover-img {
   filter: blur(0px);
   transform: scale(1);
+  opacity: 1;
 }
 
-.bento-about-veil {
+.bento-cover-veil {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -619,11 +629,11 @@ body.has-nav-blur .nav-blur {
   transition: opacity 0.65s var(--ease-snap);
 }
 
-.bento-about.is-revealed .bento-about-veil {
+.is-revealed .bento-cover-veil {
   opacity: 0.08;
 }
 
-.bento-about-scrim {
+.bento-cover-scrim {
   position: absolute;
   inset: auto 0 0 0;
   height: 44%;
@@ -634,7 +644,7 @@ body.has-nav-blur .nav-blur {
   transition: opacity 0.65s var(--ease-snap);
 }
 
-html[data-theme="dark"] .bento-about-scrim {
+html[data-theme="dark"] .bento-cover-scrim {
   background: linear-gradient(to top, rgba(8, 11, 16, 0.78) 0%, rgba(8, 11, 16, 0.34) 55%, transparent 100%);
 }
 
@@ -2093,9 +2103,9 @@ html[data-theme="dark"] .option-item input[type="checkbox"]:checked {
   .glass-card,
   .bento-portrait,
   .bento-portrait img,
-  .bento-about-img,
-  .bento-about-veil,
-  .bento-about-scrim,
+  .bento-cover-img,
+  .bento-cover-veil,
+  .bento-cover-scrim,
   .bento-arrow,
   .roll-text > span,
   .project-media img,
